@@ -7,34 +7,45 @@ app = FastAPI(
 
 @app.get("/")
 def home():
-    return {"message": "Cloud Analytics Platform"}
+    return {"message": "Plataforma de Análise na Nuvem"}
 
-@app.get("/products")
-def products():
+@app.get("/clientes")
+def clientes():
     return [
         {
             "id": 1,
-            "name": "Notebook",
-            "price": 4500
+            "nome": "Maria Silva",
+            "cidade": "Curitiba"
+        },
+        {
+            "id": 2,
+            "nome": "João Santos",
+            "cidade": "São Paulo"
         }
     ]
 
-@app.get("/customers")
-def customers():
+@app.get("/produtos")
+def produtos():
     return [
         {
             "id": 1,
-            "name": "Maria Silva"
+            "produto": "Notebook",
+            "preco": 4500
+        },
+        {
+            "id": 2,
+            "produto": "Mouse",
+            "preco": 120
         }
     ]
 
-@app.get("/orders")
-def orders():
+@app.get("/vendas")
+def vendas():
     return [
         {
             "id": 1,
-            "customer": "Maria Silva",
-            "product": "Notebook",
-            "value": 4500
+            "cliente": "Maria Silva",
+            "produto": "Notebook",
+            "valor": 4500
         }
     ]
