@@ -1,5 +1,9 @@
 from fastapi import FastAPI
 
+from api.app.routes.clientes import router as clientes_router
+from api.app.routes.produtos import router as produtos_router
+from api.app.routes.vendas import router as vendas_router
+
 app = FastAPI(
     title="Azure Ecommerce Analytics Platform",
     version="1.0.0"
@@ -7,45 +11,10 @@ app = FastAPI(
 
 @app.get("/")
 def home():
-    return {"message": "Plataforma de Análise na Nuvem"}
+    return {
+        "message": "Plataforma de Análise na Nuvem"
+    }
 
-@app.get("/clientes")
-def clientes():
-    return [
-        {
-            "id": 1,
-            "nome": "Maria Silva",
-            "cidade": "Curitiba"
-        },
-        {
-            "id": 2,
-            "nome": "João Santos",
-            "cidade": "São Paulo"
-        }
-    ]
-
-@app.get("/produtos")
-def produtos():
-    return [
-        {
-            "id": 1,
-            "produto": "Notebook",
-            "preco": 4500
-        },
-        {
-            "id": 2,
-            "produto": "Mouse",
-            "preco": 120
-        }
-    ]
-
-@app.get("/vendas")
-def vendas():
-    return [
-        {
-            "id": 1,
-            "cliente": "Maria Silva",
-            "produto": "Notebook",
-            "valor": 4500
-        }
-    ]
+app.include_router(clientes_router)
+app.include_router(produtos_router)
+app.include_router(vendas_router)
