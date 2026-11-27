@@ -1,58 +1,79 @@
 # Azure Ecommerce Analytics Platform
 
-Plataforma de Analytics para E-commerce desenvolvida com FastAPI, SQLite e arquitetura preparada para integração com serviços Azure.
+Cloud Analytics Platform built with FastAPI, SQLite and Azure-ready architecture for Data Engineering, Business Intelligence and Data Analytics.
 
-## Objetivo
+---
 
-Este projeto simula um ambiente corporativo de análise de dados para e-commerce, permitindo coleta, armazenamento, processamento e visualização de informações comerciais.
+## Project Overview
 
-## Tecnologias
+This project simulates a corporate analytics environment for e-commerce, allowing data collection, storage, processing and visualization.
+
+The architecture was designed to evolve from a local environment to a cloud-native Azure ecosystem.
+
+---
+
+## Technologies
 
 - Python
 - FastAPI
 - SQLite
 - Pydantic
 - Uvicorn
+- Git
 - GitHub
 
-## Estrutura do Projeto
+Future integrations:
+
+- Azure SQL Database
+- Azure Data Lake
+- Azure Functions
+- Azure Data Factory
+- Azure Databricks
+- Azure Synapse Analytics
+- Power BI
+- Docker
+- Kubernetes
+
+---
+
+## Architecture
 
 ```text
-api/
-
-├── app/
-│   ├── database/
-│   │   └── db.py
-│   │
-│   ├── models/
-│   │   └── cliente.py
-│   │
-│   ├── routes/
-│   │   ├── clientes.py
-│   │   ├── produtos.py
-│   │   └── vendas.py
-│   │
-│   └── main.py
-│
-└── requirements.txt
+FastAPI
+    ↓
+SQLite
+    ↓
+Azure SQL
+    ↓
+Azure Data Lake
+    ↓
+Azure Data Factory
+    ↓
+Azure Databricks
+    ↓
+Azure Synapse
+    ↓
+Power BI
 ```
 
-## Funcionalidades
+## Current Features
 
-### Clientes
+### Clients
 
-- Listar clientes
-- Cadastrar clientes
+- List clients
+- Create clients
 
-### Produtos
+### Products
 
-- Listar produtos
+- List products
 
-### Vendas
+### Sales
 
-- Listar vendas
+- List sales
 
-## Endpoints
+---
+
+## API Endpoints
 
 ### Home
 
@@ -60,40 +81,62 @@ api/
 GET /
 ```
 
-### Clientes
+### Clients
 
 ```http
 GET /clientes
 POST /clientes
 ```
 
-### Produtos
+### Products
 
 ```http
 GET /produtos
 ```
 
-### Vendas
+### Sales
 
 ```http
 GET /vendas
 ```
 
-## Executando o Projeto
+---
 
-### Clonar
+## Project Structure
 
-```bash
-git clone <repositorio>
+```text
+api
+
+├── app
+
+│   ├── database
+│   │   └── db.py
+
+│   ├── models
+│   │   └── cliente.py
+
+│   ├── routes
+│   │   ├── clientes.py
+│   │   ├── produtos.py
+│   │   ├── vendas.py
+│   │   └── __init__.py
+
+│   └── main.py
+
+└── requirements.txt
 ```
 
-### Criar ambiente virtual
+---
+
+## Running the Project
+
+### Create virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### Ativar ambiente
+### Activate virtual environment
 
 Windows
 
@@ -101,44 +144,63 @@ Windows
 venv\Scripts\activate
 ```
 
-### Instalar dependências
+### Install dependencies
 
 ```bash
 pip install fastapi uvicorn pydantic
 ```
 
-### Executar API
+### Run application
 
 ```bash
 python -m uvicorn api.app.main:app --reload
 ```
 
-## Swagger
+---
 
-Após iniciar o servidor:
+## Swagger Documentation
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
+---
+
 ## Roadmap
+
+### Backend
 
 - [x] FastAPI
 - [x] SQLite
-- [x] CRUD de Clientes
-- [x] Rotas Modulares
-- [ ] Docker
-- [ ] GitHub Actions
-- [ ] Azure SQL Database
-- [ ] Azure Data Lake
+- [x] Modular Routes
+- [x] Swagger
+
+### Cloud
+
+- [ ] Azure SQL
 - [ ] Azure Functions
+- [ ] Azure Data Lake
 - [ ] Azure Data Factory
 - [ ] Azure Databricks
 - [ ] Azure Synapse Analytics
-- [ ] Power BI Dashboard
 
-## Autor
+### DevOps
+
+- [ ] Docker
+- [ ] GitHub Actions
+- [ ] Kubernetes
+
+### Analytics
+
+- [ ] Power BI Dashboard
+- [ ] KPI Layer
+- [ ] Business Metrics
+- [ ] Executive Reports
+
+---
+
+## Author
 
 Maristela Costa
 
-Projeto desenvolvido para estudos de Backend, Data Analytics, Cloud Computing e Engenharia de Dados.
+Business Intelligence | Data Analytics | Data Engineering | Cloud Computing
